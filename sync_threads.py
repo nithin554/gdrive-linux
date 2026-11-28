@@ -7,7 +7,9 @@ from config import REMOTE_SYNC_INTERVAL_SECONDS
 
 
 class RemoteSyncThread(QThread):
-    sync_status_signal = pyqtSignal(str)
+    # PyQt6 6.12 stubs declare ``arguments`` as required, though the runtime
+    # accepts bare types. Ignore until the upstream stub is corrected.
+    sync_status_signal = pyqtSignal(str)  # type: ignore[call-arg]
 
     def __init__(self, sync_manager, stop_event):
         super().__init__()
